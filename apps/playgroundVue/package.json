@@ -1,0 +1,26 @@
+{
+  "name": "playground-vue",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit -p tsconfig.json && vite build",
+    "typecheck": "vue-tsc --noEmit -p tsconfig.json",
+    "preview": "vite preview",
+    "test": "pnpm run test:grid-demo-interactive",
+    "test:grid-demo-interactive": "node --experimental-strip-types --test src/gridDemo/InteractiveDemo/**/*.test.ts"
+  },
+  "dependencies": {
+    "@lightfastgrid/core": "workspace:*",
+    "@lightfastgrid/vue": "workspace:*",
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@vitejs/plugin-vue": "^6.0.1",
+    "typescript": "~5.9.3",
+    "vite": "^8.0.10",
+    "vue-tsc": "^2.2.0"
+  }
+}

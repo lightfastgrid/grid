@@ -1,0 +1,25 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["node"],
+    "baseUrl": ".",
+    "paths": {
+      "@lightfastgrid/core": ["../core/src/index.ts"],
+      "@lightfastgrid/core/themes/default.css": ["../core/src/themes/default.css"],
+      "@lightfastgrid/vue": ["./src/index.ts"]
+    }
+  },
+  "include": [
+    "src/**/*",
+    "src/**/*.vue",
+    "vite.config.ts",
+    "playwright.config.ts",
+    "playwright.vite.config.ts",
+    "browser-tests/**/*.ts",
+    "shared-vite.d.ts",
+    "css.d.ts"
+  ],
+  "vueCompilerOptions": {
+    "strictTemplates": true
+  }
+}

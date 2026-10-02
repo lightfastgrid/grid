@@ -1,0 +1,15 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["node"],
+    "baseUrl": ".",
+    "paths": {},
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "skipLibCheck": false
+  },
+  "include": ["package-output-typecheck/**/*.ts", "package-output-typecheck/**/*.vue"],
+  "vueCompilerOptions": {
+    "strictTemplates": true
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "name": "@lightfastgrid/vue",
+  "version": "0.1.0",
+  "description": "Vue package for LightFastGrid, a JavaScript data grid for large client-side datasets.",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.gz",
+    "!dist/**/*.br",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "dependencies": {
+    "@lightfastgrid/core": "workspace:*"
+  },
+  "peerDependencies": {
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "@lightfastgrid/shared": "workspace:*",
+    "@playwright/test": "1.56.1",
+    "@types/node": "^22.10.0",
+    "jsdom": "^29.1.1",
+    "typescript": "~5.9.3",
+    "vite": "^8.0.10",
+    "vitest": "^1.6.0",
+    "vue": "^3.5.0",
+    "vue-tsc": "^2.2.0"
+  },
+  "scripts": {
+    "prebuild": "pnpm --filter @lightfastgrid/core run build",
+    "build": "vite build && node ./trimDefineComponentDts.mjs",
+    "predev": "pnpm --filter @lightfastgrid/core run build",
+    "dev": "vite build --watch",
+    "test": "vitest run",
+    "test:browser": "playwright test",
+    "test:installed-package": "node installed-package/run.mjs",
+    "typecheck": "vue-tsc --noEmit -p tsconfig.json",
+    "typecheck:package-output": "pnpm run typecheck:package-output:bundler && pnpm run typecheck:package-output:nodenext && pnpm run typecheck:package-output:node16",
+    "typecheck:package-output:bundler": "vue-tsc --noEmit -p tsconfig.package-output.json",
+    "typecheck:package-output:nodenext": "vue-tsc --noEmit -p tsconfig.package-output.nodenext.json",
+    "typecheck:package-output:node16": "vue-tsc --noEmit -p tsconfig.package-output.node16.json"
+  },
+  "keywords": [
+    "data-grid",
+    "vue",
+    "table",
+    "virtual-scroll",
+    "virtualization",
+    "performance",
+    "lightfastgrid"
+  ],
+  "author": "Manzoor",
+  "license": "MIT",
+  "homepage": "https://lightfastgrid.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lightfastgrid/grid.git",
+    "directory": "packages/vue"
+  },
+  "bugs": {
+    "url": "https://github.com/lightfastgrid/grid/issues"
+  },
+  "packageManager": "pnpm@10.33.2"
+}

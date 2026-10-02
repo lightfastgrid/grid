@@ -2,7 +2,8 @@
 
 LightFastGrid is a performance-first JavaScript data grid for large
 client-side datasets. This repository contains the MIT-licensed,
-framework-agnostic Core package and the official React integration.
+framework-agnostic Core package and the official React and Vue
+integrations.
 
 ## Packages
 
@@ -10,6 +11,7 @@ framework-agnostic Core package and the official React integration.
 | --- | --- |
 | [`@lightfastgrid/core`](./packages/core) | You use Vanilla JavaScript or are building a framework integration. |
 | [`@lightfastgrid/react`](./packages/react) | You use React 18 or newer. Core is installed automatically. |
+| [`@lightfastgrid/vue`](./packages/vue) | You use Vue 3.5 or newer. Core is installed automatically. |
 
 ## Install
 
@@ -17,6 +19,12 @@ React:
 
 ```bash
 npm install @lightfastgrid/react
+```
+
+Vue:
+
+```bash
+npm install @lightfastgrid/vue
 ```
 
 Vanilla JavaScript:
@@ -55,6 +63,42 @@ export function OrdersGrid() {
 
 The React package loads the default LightFastGrid theme. Give the component a
 real height, or place it inside a parent with a non-zero height.
+
+## Vue quick start
+
+```vue
+<script setup lang="ts">
+import { LightFastGrid } from "@lightfastgrid/vue";
+
+const rows = [
+  { id: "order-1001", customer: "Acme", total: 1200 },
+  { id: "order-1002", customer: "Globex", total: 850 },
+];
+
+const columns = [
+  { field: "customer", headerName: "Customer" },
+  { field: "total", headerName: "Total" },
+];
+
+function getRowId(row: { id?: unknown }): string {
+  return String(row.id);
+}
+</script>
+
+<template>
+  <LightFastGrid
+    :rows="rows"
+    :columns="columns"
+    :get-row-id="getRowId"
+    :height="420"
+    :accessibility="{ ariaLabel: 'Orders' }"
+  />
+</template>
+```
+
+The Vue package loads the default LightFastGrid theme. Give the component a
+real height, or place it inside a parent with a non-zero height. Requires
+Vue 3.5 or newer.
 
 ## Vanilla JavaScript quick start
 
@@ -115,21 +159,30 @@ host view.
 ## Documentation
 
 - [React documentation](https://lightfastgrid.com/docs/react)
+- [Vue documentation](https://lightfastgrid.com/docs/vue)
 - [Vanilla JavaScript documentation](https://lightfastgrid.com/docs/vanilla)
 - [Benchmarks and reproducible evidence](https://lightfastgrid.com/benchmarks)
 - [LightFastGrid website](https://lightfastgrid.com)
+- [Public release process](./RELEASE.md)
 
 ## Playgrounds
 
-The React and Vanilla playgrounds load static demo JSON from
+The React, Vue, and Vanilla playgrounds load static demo JSON from
 [`schemas/`](./schemas) at `/grid-demo/schemas/*` (1k, 10k, and 100k). The
 default is 1,000 rows. Regenerate with `pnpm generate:grid-demo-datasets`.
 
+| Playground | Command |
+| --- | --- |
+| React | `pnpm --filter playground-react dev` |
+| Vue | `pnpm --filter playground-vue dev` |
+| Vanilla JavaScript | `pnpm --filter playground-javascript dev` |
+
 Package-specific setup details are available in
-[`packages/react/README.md`](./packages/react/README.md) and
+[`packages/react/README.md`](./packages/react/README.md),
+[`packages/vue/README.md`](./packages/vue/README.md), and
 [`packages/core/README.md`](./packages/core/README.md).
 
 ## License
 
-LightFastGrid Core and the React integration are available under the
+LightFastGrid Core and the React and Vue integrations are available under the
 [MIT License](./LICENSE).

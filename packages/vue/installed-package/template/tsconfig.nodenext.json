@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "types": ["node"]
+  },
+  "include": [
+    "package-output-typecheck/**/*.ts",
+    "package-output-typecheck/**/*.vue"
+  ]
+}
