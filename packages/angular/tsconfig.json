@@ -1,0 +1,23 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "experimentalDecorators": true,
+    "types": ["node"],
+    "useDefineForClassFields": false,
+    "allowJs": true,
+    "baseUrl": ".",
+    "paths": {
+      "@lightfastgrid/core": ["../core/src/index.ts"],
+      "@lightfastgrid/angular": ["./src/index.ts"]
+    }
+  },
+  "include": [
+    "src/**/*.ts",
+    "vitest.config.ts",
+    "compiler-fixtures/positive.ts",
+    "browser-tests/**/*.ts",
+    "scripts/**/*.ts",
+    "scripts/compile-ngc-fixtures.d.ts"
+  ],
+  "exclude": ["dist", "node_modules"]
+}

@@ -1,0 +1,37 @@
+{
+  "name": "playground-angular",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "build:packages": "pnpm --filter @lightfastgrid/core run build && pnpm --filter @lightfastgrid/angular run build",
+    "dev": "pnpm run build:packages && ng serve --configuration development --port 5176",
+    "build:app": "ng build --configuration production",
+    "build": "pnpm run build:packages && pnpm run build:app",
+    "preview": "node scripts/serve-dist.mjs --entry default --port 4176",
+    "typecheck": "ngc -p tsconfig.app.json --noEmit && tsc -p tsconfig.test.json --noEmit",
+    "test:unit": "node --experimental-strip-types --test src/event-log/*.test.ts src/grid-demo/data-loading/*.test.ts src/grid-demo/toolbar/*.test.ts src/grid-demo/export/*.test.ts src/grid-demo/custom-content/*.test.ts",
+    "test": "pnpm run test:unit",
+    "validate": "pnpm run typecheck && pnpm run test:unit"
+  },
+  "dependencies": {
+    "@angular/common": "20.3.0",
+    "@angular/compiler": "20.3.0",
+    "@angular/core": "20.3.0",
+    "@angular/platform-browser": "20.3.0",
+    "@lightfastgrid/angular": "workspace:*",
+    "@lightfastgrid/core": "workspace:*",
+    "rxjs": "7.8.1",
+    "tslib": "2.8.1"
+  },
+  "devDependencies": {
+    "@angular/build": "20.3.0",
+    "@angular/cli": "20.3.0",
+    "@angular/compiler-cli": "20.3.0",
+    "@types/node": "24.12.2",
+    "typescript": "5.9.3"
+  },
+  "engines": {
+    "node": "^20.19.0 || ^22.12.0 || >=24.0.0"
+  }
+}

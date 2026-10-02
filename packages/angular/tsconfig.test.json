@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.json",
+  "include": [
+    "src/**/*.ts",
+    "vitest.config.ts",
+    "compiler-fixtures/positive.ts",
+    "browser-tests/**/*.ts",
+    "scripts/**/*.ts",
+    "scripts/compile-ngc-fixtures.d.ts"
+  ],
+  "exclude": ["dist", "node_modules"]
+}

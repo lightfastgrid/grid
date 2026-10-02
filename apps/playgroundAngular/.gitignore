@@ -1,0 +1,7 @@
+node_modules
+dist
+test-results
+.angular
+*.local
+.DS_Store
+src/grid-demo/schemas/*.json

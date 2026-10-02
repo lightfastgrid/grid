@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json.schemastore.org/ng-package.json",
+  "dest": "dist",
+  "assets": ["CHANGELOG.md"],
+  "lib": {
+    "entryFile": "src/index.ts"
+  },
+  "allowedNonPeerDependencies": ["@lightfastgrid/core", "tslib"]
+}

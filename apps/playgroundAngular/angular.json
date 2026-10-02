@@ -1,0 +1,139 @@
+{
+  "$schema": "../../node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "newProjectRoot": "projects",
+  "projects": {
+    "playground-angular": {
+      "projectType": "application",
+      "root": "",
+      "sourceRoot": "src",
+      "prefix": "lfg",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "browser": "src/main.ts",
+            "index": "src/index.html",
+            "outputPath": "dist/playground-angular/default",
+            "tsConfig": "tsconfig.app.json",
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "public"
+              },
+              {
+                "glob": "grid-demo-datasets.json",
+                "input": "../../schemas",
+                "output": "/grid-demo/schemas"
+              },
+              {
+                "glob": "lightfastgrid-customer-operations-1k.json",
+                "input": "../../schemas",
+                "output": "/grid-demo/schemas"
+              },
+              {
+                "glob": "lightfastgrid-customer-operations-10k.json",
+                "input": "../../schemas",
+                "output": "/grid-demo/schemas"
+              },
+              {
+                "glob": "lightfastgrid-customer-operations-100k.json",
+                "input": "../../schemas",
+                "output": "/grid-demo/schemas"
+              }
+            ],
+            "styles": [
+              "@lightfastgrid/core/themes/default.css",
+              "src/styles.css"
+            ],
+            "aot": true
+          },
+          "configurations": {
+            "production": {
+              "optimization": true,
+              "outputHashing": "all",
+              "sourceMap": false,
+              "extractLicenses": true,
+              "namedChunks": false,
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "1MB",
+                  "maximumError": "2MB"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "8kB",
+                  "maximumError": "16kB"
+                }
+              ]
+            },
+            "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true
+            },
+            "legacy": {
+              "browser": "src/main.legacy.ts",
+              "outputPath": "dist/playground-angular/legacy",
+              "optimization": true,
+              "outputHashing": "all",
+              "sourceMap": false,
+              "extractLicenses": true,
+              "namedChunks": false,
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "1MB",
+                  "maximumError": "2MB"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "8kB",
+                  "maximumError": "16kB"
+                }
+              ]
+            },
+            "legacy-development": {
+              "browser": "src/main.legacy.ts",
+              "outputPath": "dist/playground-angular/legacy-development",
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true
+            },
+            "stage3a-test": {
+              "browser": "tests/browser/fixture-main.ts",
+              "index": {
+                "input": "tests/browser/fixture-index.html",
+                "output": "index.html"
+              },
+              "outputPath": "dist/playground-angular/stage3a-test",
+              "tsConfig": "tsconfig.browser-fixture.json",
+              "optimization": true,
+              "outputHashing": "all",
+              "sourceMap": false,
+              "extractLicenses": true,
+              "namedChunks": false
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "configurations": {
+            "development": {
+              "buildTarget": "playground-angular:build:development"
+            },
+            "legacy-development": {
+              "buildTarget": "playground-angular:build:legacy-development"
+            }
+          },
+          "defaultConfiguration": "development"
+        }
+      }
+    }
+  },
+  "cli": {
+    "analytics": false
+  }
+}

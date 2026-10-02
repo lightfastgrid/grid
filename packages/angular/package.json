@@ -1,0 +1,84 @@
+{
+  "name": "@lightfastgrid/angular",
+  "version": "0.1.0",
+  "description": "Angular package for LightFastGrid, a JavaScript data grid for large client-side datasets.",
+  "type": "module",
+  "module": "./dist/fesm2022/lightfastgrid-angular.mjs",
+  "typings": "./dist/index.d.ts",
+  "exports": {
+    "./package.json": {
+      "default": "./package.json"
+    },
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/fesm2022/lightfastgrid-angular.mjs"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.gz",
+    "!dist/**/*.br",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": false,
+  "dependencies": {
+    "@lightfastgrid/core": "workspace:*",
+    "tslib": "^2.3.0"
+  },
+  "peerDependencies": {
+    "@angular/common": "^20.3.0 || ^21.0.0 || ^22.0.0",
+    "@angular/core": "^20.3.0 || ^21.0.0 || ^22.0.0"
+  },
+  "devDependencies": {
+    "@angular/common": "20.3.0",
+    "@angular/compiler": "20.3.0",
+    "@angular/compiler-cli": "20.3.0",
+    "@angular/core": "20.3.0",
+    "@angular/platform-browser": "20.3.0",
+    "@babel/core": "^7.28.0",
+    "@types/node": "^22.10.0",
+    "esbuild": "^0.25.0",
+    "jsdom": "^29.1.1",
+    "ng-packagr": "20.3.0",
+    "playwright": "1.56.1",
+    "typescript": "~5.9.3",
+    "vitest": "^1.6.0",
+    "zone.js": "~0.15.0"
+  },
+  "scripts": {
+    "prebuild": "pnpm --filter @lightfastgrid/core run build",
+    "build": "ng-packagr -p ng-package.json -c tsconfig.lib.json && node ./scripts/finalize-apf-package.mjs",
+    "test": "vitest run",
+    "test:browser": "node ./scripts/run-browser-output.mjs",
+    "test:installed-package:worker-guard": "node --test ./installed-package/worker-mutation-guard.test.mjs",
+    "test:installed-package": "node ./installed-package/run.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.source.json && tsc --noEmit -p tsconfig.test.json && node ./scripts/compile-ngc-fixtures.mjs --mode source --kind positive",
+    "typecheck:package-output": "node ./scripts/compile-ngc-fixtures.mjs --mode package-output --kind positive"
+  },
+  "keywords": [
+    "data-grid",
+    "angular",
+    "table",
+    "virtual-scroll",
+    "virtualization",
+    "performance",
+    "lightfastgrid"
+  ],
+  "author": "Manzoor",
+  "license": "MIT",
+  "homepage": "https://lightfastgrid.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lightfastgrid/grid.git",
+    "directory": "packages/angular"
+  },
+  "bugs": {
+    "url": "https://github.com/lightfastgrid/grid/issues"
+  },
+  "packageManager": "pnpm@10.33.2"
+}

@@ -94,6 +94,7 @@ notes.
 | `v0.1.1` | Root `schemas/` playground datasets |
 | `v0.1.2` | Paginated row reorder and cell change flash fix |
 | `v0.1.3` | Vue package, Vue playground, and public release process docs |
+| `v0.1.4` | Angular package and Angular playground |
 | Later `v0.1.x` | Subsequent public repo releases |
 
 Package versions in `packages/core` and `packages/react` stay at `0.1.0` unless

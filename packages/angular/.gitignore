@@ -1,0 +1,9 @@
+node_modules
+dist
+coverage
+test-results
+*.tsbuildinfo
+installed-package/runs
+installed-package/artifacts
+.ngc
+.DS_Store

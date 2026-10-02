@@ -1,0 +1,19 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ES2022",
+    "moduleResolution": "bundler",
+    "lib": ["ES2022", "DOM"],
+    "strict": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "experimentalDecorators": true,
+    "useDefineForClassFields": false,
+    "types": ["node"],
+    "paths": {
+      "@lightfastgrid/angular": ["../../dist"],
+      "@lightfastgrid/core": ["../../../core/dist"]
+    }
+  },
+  "include": ["./**/*.ts"]
+}
