@@ -95,6 +95,7 @@ notes.
 | `v0.1.2` | Paginated row reorder and cell change flash fix |
 | `v0.1.3` | Vue package, Vue playground, and public release process docs |
 | `v0.1.4` | Angular package and Angular playground |
+| `v0.1.5` | Angular playground inject fix (NG0203) and favicon |
 | Later `v0.1.x` | Subsequent public repo releases |
 
 Package versions in `packages/core` and `packages/react` stay at `0.1.0` unless

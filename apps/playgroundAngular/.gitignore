@@ -5,3 +5,12 @@ test-results
 *.local
 .DS_Store
 src/grid-demo/schemas/*.json
+# Private-only leftovers (not part of the public playground).
+src/grid-demo/challenge/
+src/grid-demo/streaming/
+src/grid-demo/data-loading/expandGridDataset.ts
+src/grid-demo/data-loading/expandGridDataset.test.ts
+src/grid-demo/data-loading/loadGridDataset.test.ts
+src/grid-demo/schemas/*.mjs
+src/grid-demo/schemas/*.mts
+tests/
